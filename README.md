@@ -67,6 +67,19 @@ crypto-demo/
 └─ docs/screenshots/
 ```
 
+## 在线试用
+
+已部署在 GitHub Pages：**https://zhangzicong72-cloud.github.io/crypto-demo/**
+
+自己部署也很简单（纯静态，无需构建）：
+
+1. 仓库 **Settings → Pages** → Source 选 **Deploy from a branch**；
+2. 分支选 `main`，目录选 `/ (root)`，保存；
+3. 约 30 秒后可从 `https://<账号>.github.io/crypto-demo/` 访问。
+
+页面用的是相对路径，放在 `/crypto-demo/` 这类子路径下也能正常工作（已实测）。
+`.nojekyll` 用于跳过 Jekyll 处理，避免带下划线的文件被忽略。
+
 ## 已知限制（重要）
 
 - **这是演示实现**：口令强度、密钥轮换、多接收方、大文件流式处理都没有做。
