@@ -1,7 +1,12 @@
 # 本地文件加密 Demo
 
+[![demo](https://img.shields.io/badge/demo-live-4ce0c3)](https://zhangzicong72-cloud.github.io/crypto-demo/)
+[![tests](https://img.shields.io/badge/self--test-5%2F5-4ce0c3)](#运行)
+
 浏览器里完成的文件加密：选文件、设口令、下载 `.encx` 容器。**文件不经过任何服务器**，
 接收方用同一口令解密即可还原原文件名。
+
+**在线试用：https://zhangzicong72-cloud.github.io/crypto-demo/**
 
 <p align="center">
   <img src="docs/screenshots/01-overview.png" width="720" alt="加密与解密">
