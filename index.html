@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地文件加密 · Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">🔒</span>
+    <div><b>本地文件加密</b><small>加密与解密都在浏览器里完成，文件不上传</small></div>
+  </div>
+  <span class="badge" id="support">检测中…</span>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <h2>加密文件</h2>
+    <p class="hint">选一个文件，设一个口令。生成 <code>.encx</code> 容器，可发给别人；对方用同一口令解密。</p>
+    <label class="drop" id="dropEnc">
+      <input type="file" id="fileEnc" hidden>
+      <span class="drop-t"><b>把文件拖到这里</b> 或点击选择</span>
+      <span class="drop-f" id="nameEnc"></span>
+    </label>
+    <label class="field">口令
+      <input type="password" id="pwEnc" placeholder="至少 8 位" autocomplete="new-password">
+    </label>
+    <div class="row">
+      <button id="doEnc" class="primary">加密并下载</button>
+      <span class="meta" id="metaEnc"></span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>解密文件</h2>
+    <p class="hint">口令不对或文件被改过，都会直接失败——不会解出半截内容。</p>
+    <label class="drop" id="dropDec">
+      <input type="file" id="fileDec" accept=".encx,application/json" hidden>
+      <span class="drop-t"><b>选择 .encx 文件</b> 或拖入</span>
+      <span class="drop-f" id="nameDec"></span>
+    </label>
+    <label class="field">口令
+      <input type="password" id="pwDec" placeholder="加密时用的口令" autocomplete="off">
+    </label>
+    <div class="row">
+      <button id="doDec" class="primary ghost">解密并下载</button>
+      <span class="meta" id="metaDec"></span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>自检</h2>
+    <p class="hint">在浏览器里跑一组往返测试：正确口令能还原、错误口令必须失败、篡改一个字节必须被发现。</p>
+    <div class="row">
+      <button id="runTest" class="primary ghost">运行自检</button>
+      <span class="meta" id="testMeta"></span>
+    </div>
+    <ul class="tests" id="tests"></ul>
+  </section>
+
+  <section class="panel note">
+    <h2>它怎么保护文件</h2>
+    <ul class="facts">
+      <li><b>算法</b> AES-256-GCM（带完整性校验，篡改会解密失败）</li>
+      <li><b>口令派生</b> PBKDF2-HMAC-SHA256，20 万次迭代 + 16 字节随机盐</li>
+      <li><b>随机数</b> 每条消息独立 IV，由 <code>crypto.getRandomValues</code> 生成</li>
+      <li><b>文件去向</b> 全程 <code>FileReader</code> + WebCrypto，无任何网络请求</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>所有加解密都在本地完成 · 这是演示实现，请勿用于生产环境的密钥管理</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
